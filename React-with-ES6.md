@@ -23,7 +23,7 @@ class Greeting extends React.Component {
 }
 // Declaring Prop Types and Default Props
 Greeting.propTypes = {
-  name: 'Mary'
+  name: React.PropTypes.string
 };
 Greeting.defaultProps = {
   name: 'Mary'
