@@ -10,7 +10,7 @@ class Greeting extends React.Component {
     };
     // ES6 don't automatically bind 'this' to the instance. You'll have to explicitly use .bind(this) in the constructor.
     this.handleClick = this.handleClick.bind(this);
-  },
+  }
   handleClick() {
     alert(this.state.message);
   }
