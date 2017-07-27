@@ -340,7 +340,33 @@ You'll often find that you need to store some data, as well as some UI state, in
   ]
 }
 
-In a more complex app, you're going to want different entities to reference each other. We suggest that you keep your state as normalized as possible, without any nesting. Keep every entity in an object stored with an ID as a key, and use IDs to reference it from other entities, or lists. Think of the app's state as a database. This approach is described in normalizr's documentation in detail. For example, keeping
+In a more complex app, you're going to want different entities to reference each other. We suggest that you keep your state as normalized as possible, without any nesting. Keep every entity in an object stored with an ID as a key, and use IDs to reference it from other entities, or lists. Think of the app's state as a database. This approach is described in normalizr's documentation in detail. For example, keeping todosById: { id -> todo } and todos: array<id> inside the state would be a better idea in a real app, but we're keeping the example simple.
+
+Handling Actions
+Now that we've decided what our state object looks like, we're ready to write a reducer for it. 
+The reducer is a pure function that takes the previous state and an action, and returns the next state.
+(previousState, action) => newState
+
+It's called a reducer because it's the type of function you would pass to
+Array.prototype.reduce(reducer, ?initialValue). It's very important that the reducer stays pure.
+
+Things you should never do inside a reducer:
+ - Mutate its arguments
+ - Perform side effects like API calls and routing transitions
+ - Call non-pure functions, e.g. Date.now() or Math.random().
+
+We'll explore how to perform side effects in the advanced walkthrough. For now, just remember that the reducer must be pure. Given the same arguments, it should calculate the next state and return it. 
+No surprises. No side effects. No API calls. No mutations. Just a calculation.
+
+With this out of the way, let's start writing our reducer by gradually teaching it to understand the actions we defined earlier.
+
+We'll start by specifying the initial state. Redux will call our reducer with an undefined state for the first time. This is our chance to return the initial state of our app:
+
+import { VisibilityFilters } from './actions'
+const initialState = {
+  visibilityFilter: VisibilityFilters.SHOW_ALL,
+  todos: []
+}
 
 
 ```
