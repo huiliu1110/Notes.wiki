@@ -300,4 +300,33 @@ export function setVisibilityFilter(filter) {
 `conflate(合并)` `portable` 
 
 ```
+Reducers
+
+Actions describe the fact that something happened, but don't specify how the application's state changes in response. This is the job of reducers.
+
+Designing the State Shape
+In Redux, all the application state is stored as a single object. It's a good idea to think of its shape before writing any code. What's the minimal representation of your app's state as an object?
+
+For our todo app, we want to store two different things:
+ - The currently selected visibility filter
+ - The actual list of todos.
+
+You'll often find that you need to store some data, as well as some UI state, in the state tree. This is fine, but try to keep the data separate from the UI state.
+{
+  visibilityFilter: 'SHOW_ALL',
+  todos: [
+    {
+      text: 'Consider using Redux',
+      completed: true,
+    },
+    {
+      text: 'Keep all state in a single tree',
+      completed: false
+    }
+  ]
+}
+
+In a more complex app, you're going to want different entities to reference each other. We suggest that you keep your state as normalized as possible, without any nesting. Keep every entity in an object stored with an ID as a key, and use IDs to reference it from other entities, or lists. Think of the app's state as a database. This approach is described in normalizr's documentation in detail. For example, keeping
+
+
 ```
