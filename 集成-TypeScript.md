@@ -37,7 +37,7 @@ touch tsconfig.json
 
 4. 将项目中的 JavaScript 文件 (例如 .js, .jsx) 重命名为 TypeScript 文件 (.ts, .tsx)
 
-### 在 Next.js 项目中，自动集成 TypeScript，Next.js 对 TypeScript 提供了内置支持
+### 在 Next.js 项目中，自动集成 TypeScript（Next.js 对 TypeScript 提供了内置支持）
 
 1. 在项目中创建一个 .ts 或 .tsx 文件
 
