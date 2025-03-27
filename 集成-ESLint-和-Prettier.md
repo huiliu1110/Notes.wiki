@@ -40,12 +40,12 @@ touch .eslintrc.json
     "react-hooks",
     "jsx-a11y"
   ],
-  "rules": {                                   // 在这里添加或覆盖特定的 ESLint 规则
-    "react/react-in-jsx-scope": "off"          // Next.js 17+ 不需要显式导入 React
+  "rules": {                               // 在这里添加或覆盖特定的 ESLint 规则
+    "react/react-in-jsx-scope": "off"      // Next.js 17+ 不需要显式导入 React
   },
   "settings": {
     "react": {
-      "version": "detect"                      // 自动检测 React 版本
+      "version": "detect"                  // 自动检测 React 版本
     }
   }
 }
@@ -83,7 +83,7 @@ npm install --save-dev prettier eslint-config-prettier eslint-plugin-prettier
     "react",
     "react-hooks",
     "jsx-a11y",
-    "prettier"
+    "prettier"                             // 在 rules 中使用 prettier/prettier 规则
   ],
   "rules": {
     "react/react-in-jsx-scope": "off",
