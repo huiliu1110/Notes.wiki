@@ -46,25 +46,25 @@ touch styles/globals.css
 ```
 @media (prefers-color-scheme: light) {
   :root {
-    --background: var(--color-white);
-    --border: var(--color-stone-500);
-    --foreground: var(--color-stone-950);
+    --background: var(--color-stone-100);
+    --border: var(--color-blue-500);
+    --text: var(--color-stone-900);
   }
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: var(--color-stone-500);
-    --border: var(--color-stone-950);
-    --foreground: var(--color-white);
+    --background: var(--color-stone-900);
+    --border: var(--color-green-500);
+    --text: var(--color-stone-50);
   }
 }
 
 @media (prefers-color-scheme: no-preference) {
   :root {
-    --background: var(--color-white);
-    --border: var(--color-stone-500);
-    --foreground: var(--color-stone-950);
+    --background: var(--color-stone-100);
+    --border: var(--color-blue-500);
+    --text: var(--color-stone-900);
   }
 }
 ```
@@ -72,17 +72,29 @@ touch styles/globals.css
 3. 在全局 CSS 文件中，定义 Theme variables
 
 ```
-@theme inline {    
+@theme inline {
   --color-background: var(--background);
   --color-border: var(--border);
-  --color-foreground: var(--foreground);
+  --color-text: var(--text);
 }
 ```
 
 4. 在组件 JSX 中使用
 
 ```
-<div className="bg-background border-border border-2 m-4 p-4">
-  <div className="text-foreground">Content</div>
+<div className="bg-background m-4 p-4 w-70 flex flex-row justify-between">
+  <div className="border-border border-2 p-4">
+    <div className="text-text">Content1</div>
+  </div>
+  <div className="border-blue-500 dark:border-green-500 border-2 p-4">
+    <div className="text-stone-900 dark:text-stone-50">Content2</div>
+  </div>
 </div>
 ```
+
+在页面上显示为：
+
+<img width="272" alt="截屏2025-03-28 15 21 53" src="https://github.com/user-attachments/assets/53261f15-1ec7-4e42-a8e4-5214f6f841e0" />
+
+<img width="278" alt="截屏2025-03-28 15 22 34" src="https://github.com/user-attachments/assets/2b6287ad-ea3e-4697-80e5-a025a70a7c5e" />
+
