@@ -94,7 +94,9 @@ touch styles/globals.css
 
 在页面上显示为：
 
-<img width="272" alt="截屏2025-03-28 15 21 53" src="https://github.com/user-attachments/assets/53261f15-1ec7-4e42-a8e4-5214f6f841e0" />
+<img width="253" alt="截屏2025-03-28 15 24 08" src="https://github.com/user-attachments/assets/22330770-65b3-4a99-89b8-bc6292225f39" />
+<img width="254" alt="截屏2025-03-28 15 24 39" src="https://github.com/user-attachments/assets/829fb091-2687-469e-a569-5884a64d364e" />
 
-<img width="278" alt="截屏2025-03-28 15 22 34" src="https://github.com/user-attachments/assets/2b6287ad-ea3e-4697-80e5-a025a70a7c5e" />
+
+
 
